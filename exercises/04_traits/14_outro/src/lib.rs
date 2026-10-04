@@ -46,16 +46,6 @@ impl From<&u8> for SaturatingU16 {
     }
 }
 
-impl std::ops::Add for SaturatingU16 {
-    type Output = SaturatingU16;
-
-    fn add(self, rhs: Self) -> Self::Output {
-        Self {
-            value: self.value.saturating_add(rhs.value)
-        }
-    }
-}
-
 impl std::ops::Add<u16> for SaturatingU16 {
     type Output = SaturatingU16;
 
@@ -66,23 +56,11 @@ impl std::ops::Add<u16> for SaturatingU16 {
     }
 }
 
-impl std::ops::Add<&u16> for SaturatingU16 {
+impl std::ops::Add for SaturatingU16 {
     type Output = SaturatingU16;
 
-    fn add(self, rhs: &u16) -> Self::Output {
-        Self {
-            value: self.value.saturating_add(*rhs)
-        }
-    }
-}
-
-impl std::ops::Add<&u8> for SaturatingU16 {
-    type Output = SaturatingU16;
-
-    fn add(self, rhs: &u8) -> Self::Output {
-        Self {
-            value: self.value.saturating_add((*rhs).into())
-        }
+    fn add(self, rhs: Self) -> Self::Output {
+        self + rhs.value
     }
 }
 
@@ -90,9 +68,7 @@ impl std::ops::Add<&SaturatingU16> for SaturatingU16 {
     type Output = SaturatingU16;
 
     fn add(self, rhs: &SaturatingU16) -> Self::Output {
-        Self {
-            value: self.value.saturating_add(rhs.value)
-        }
+        self + rhs.value
     }
 }
 
