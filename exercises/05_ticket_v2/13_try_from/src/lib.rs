@@ -8,6 +8,33 @@ enum Status {
     Done,
 }
 
+#[derive(thiserror::Error, Debug)]
+#[error("Wrong status.")]
+struct ParseStatusError {
+
+}
+
+impl TryFrom<String> for Status {
+    type Error = ParseStatusError;
+
+    fn try_from(value: String) -> Result<Self, Self::Error> {
+        value.as_str().try_into()
+    }
+}
+
+impl TryFrom<&str> for Status {
+    type Error = ParseStatusError;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        match value.to_lowercase().as_str() {
+            "todo" => Ok(Status::ToDo),
+            "inprogress" => Ok(Self::InProgress),
+            "done" => Ok(Status::Done),
+            _ => Err(ParseStatusError {  })
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
